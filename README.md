@@ -86,8 +86,31 @@
 |---|---|---|---|---|
 | [modelscope](https://github.com/nxcmcc/modelscope) | [modelscope/modelscope](https://github.com/modelscope/modelscope) ⭐9.3k | Apache-2.0 | 国内网络下模型/数据集获取最稳，`modelscope download` 直连 | 📝 待补 |
 | [huggingface_hub](https://github.com/nxcmcc/huggingface_hub) | [huggingface/huggingface_hub](https://github.com/huggingface/huggingface_hub) ⭐4.1k | Apache-2.0 | 国际模型源的标准客户端，`hf` 命令行 + 镜像加速 | 📝 待补 |
-| [ComfyUI](https://github.com/nxcmcc/ComfyUI) | [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI) ⭐150.9k | GPL-3.0 | 节点式扩散模型工作流，图像/视频生成的事实标准；**GPL-3.0，商用需评估** | 📝 待补 |
+| [ComfyUI](https://github.com/nxcmcc/ComfyUI) | [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI) ⭐151.0k | GPL-3.0 | 节点式扩散模型工作流，图像/视频生成的事实标准；**GPL-3.0，商用需评估** | 📝 待补 |
 <!-- sync:end -->
+
+## 六、推理集群（负载分担 / 排队 / 认证）
+
+把单点工具拼成集群，要先分清三层，否则会在网关层耗光时间：
+
+**L1 接入**（谁在用、能用多少）→ **L2 路由**（打到哪个副本）→ **L3 队列**（资源不够时谁先跑）。
+
+最容易踩的坑：以为装了 L1 就解决了负载分担。LiteLLM 的均衡是权重/轮询级别的，**完全不理解 KV cache** —— 同一个长 prompt 打到没有缓存的副本，TTFT 差 3~10 倍。L2 才是“高效”二字的真正来源。
+
+<!-- sync:推理集群 -->
+| 项目 | 上游 | 许可证 | 为什么收录 | 实践 |
+|---|---|---|---|---|
+| [litellm](https://github.com/nxcmcc/litellm) | [BerriAI/litellm](https://github.com/BerriAI/litellm) ⭐65.0k | 自定义/附加条款 | **L1 接入层**：虚拟 key + 预算 + 限流 + 多上游 fallback，一周内能对外发 key；注意它的负载均衡是权重/轮询级，**不理解 KV cache** | 📝 待补 |
+| [gateway-api-inference-extension](https://github.com/nxcmcc/gateway-api-inference-extension) | [kubernetes-sigs/gateway-api-inference-extension](https://github.com/kubernetes-sigs/gateway-api-inference-extension) ⭐815 | Apache-2.0 | **L2 事实标准**：Gateway API 的推理扩展（EPP），按 KV cache 亲和与队列深度挑选副本；star 少但它是 spec | 📝 待补 |
+| [aibrix](https://github.com/nxcmcc/aibrix) | [vllm-project/aibrix](https://github.com/vllm-project/aibrix) ⭐5.2k | Apache-2.0 | **L2 实现**：云原生 LLM 基础设施，KV-aware 路由 + 分布式 KV cache + GPU 池化；Go 实现，比 llm-d 轻 | 📝 待补 |
+| [Mooncake](https://github.com/nxcmcc/Mooncake) | [kvcache-ai/Mooncake](https://github.com/kvcache-ai/Mooncake) ⭐7.3k | Apache-2.0 | **L2 存储地基**：KVCache 池化与传输引擎，PD 分离的前置条件；国产 Kimi 系，信创友好 | 📝 待补 |
+| [kueue](https://github.com/nxcmcc/kueue) | [kubernetes-sigs/kueue](https://github.com/kubernetes-sigs/kueue) ⭐3.3k | Apache-2.0 | **L3 准入层**：作业配额与 cohort 公平分享，解决多团队抢 GPU（而不是单请求排队） | 📝 待补 |
+| [volcano](https://github.com/nxcmcc/volcano) | [volcano-sh/volcano](https://github.com/volcano-sh/volcano) ⭐6.1k | Apache-2.0 | **L3 调度层**：gang scheduling + 批队列，训练推理混部必看；华为系，国产化友好 | 📝 待补 |
+<!-- sync:end -->
+
+**分层建议**：L1 选一个就够（`litellm` 最快落地，Kuadrant/Higress 更“企业”）；L2 以 `gateway-api-inference-extension` 为锚，实现侧 `aibrix` / `llm-d` / `production-stack` **三选一**；L3 的 Kueue 与 Volcano **必须划清边界**（Kueue 管作业配额准入与 cohort 公平分享，Volcano 管 Pod 级 gang 调度与批队列），否则队列语义会打架。
+
+**验证指标**：只有 TTFT(P50/P99)、KV cache 命中率、队列等待时间、副本间 GPU 利用率方差能证明“高效”。若加了 EPP 但 TTFT 不降，说明路由层白折腾。
 
 ---
 
@@ -147,5 +170,5 @@
 本索引的原创文字（选型理由、笔记）采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权，转载或引用请注明出处并链回本仓库；第三方项目内容以各自 LICENSE 为准。
 
 <!-- sync:footer -->
-<sub>Last updated: 2026-12-12 · 18 indexed projects</sub>
+<sub>Last updated: 2026-12-12 · 24 indexed projects</sub>
 <!-- sync:end -->

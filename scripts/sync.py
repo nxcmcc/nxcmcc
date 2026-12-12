@@ -50,7 +50,7 @@ OWNER = "nxcmcc"
 UA = "nxcmcc-index-sync/1.0"
 FORK_OWNER = OWNER  # 本账号的 fork 归属
 
-CATEGORY_ORDER = ["推理服务", "微调与算子", "RAG与应用平台", "Agent框架", "模型与工具链", "归档"]
+CATEGORY_ORDER = ["推理服务", "微调与算子", "RAG与应用平台", "Agent框架", "模型与工具链", "推理集群", "归档"]
 ARCHIVE_CATEGORY = "归档"
 
 

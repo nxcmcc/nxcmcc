@@ -1,0 +1,67 @@
+name: Sync upstream metadata
+
+# 刷新 data/repos.json 中的上游元数据（star 数 / 许可证 / 归档状态 / 相对上游提交数），
+# 并重新渲染 README 里的表格。人工维护的 why / scenario 字段不会被覆盖。
+
+on:
+  schedule:
+    - cron: "17 2 * * *"      # 每日 UTC 02:17 = 北京时间 10:17
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-metadata
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    # 防止机器人提交再次触发自身
+    if: github.actor != 'github-actions[bot]'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync metadata
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/sync.py
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet; then
+            echo "::notice::上游元数据无变化，跳过提交"
+            exit 0
+          fi
+
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore(sync): 刷新上游元数据 $(date -u +%Y-%m-%d)"
+          git push
+
+      - name: Job summary
+        if: always()
+        run: |
+          {
+            echo "### 索引同步"
+            echo ""
+            echo "| 分类 | 项目数 |"
+            echo "|---|---|"
+            python3 - <<'PY'
+          import json, collections
+          data = json.load(open("data/repos.json", encoding="utf-8"))
+          c = collections.Counter(d["category"] for d in data)
+          for k, v in c.items():
+              print(f"| {k} | {v} |")
+          print(f"| **合计** | **{len(data)}** |")
+          PY
+          } >> "$GITHUB_STEP_SUMMARY"

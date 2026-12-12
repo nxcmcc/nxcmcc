@@ -163,24 +163,19 @@ def esc(text: str) -> str:
     return (text or "—").replace("|", "\\|").replace("\n", " ")
 
 
-# 能力标签：仅从公开文档推断，非实测结论。带 * 表示部分支持。
+# 能力标签：只标「能区分选型」的特征，全部为布尔值，不做“部分支持”。
+# 通用前提（开源可私有化、有 HTTP 接口等）一律不标 —— 都标等于没标。
 CAP_LABELS = [
-    ("private", "私域"),
-    ("fullstack", "全栈"),
-    ("api", "API"),
-    ("compress", "压缩"),
+    ("fullstack", "整站"),
+    ("openai", "OpenAI 兼容"),
+    ("quant", "内置量化"),
+    ("k8s", "K8s 原生"),
 ]
 
 
 def cap_tags(entry: dict) -> str:
     caps = entry.get("caps") or {}
-    if not caps:
-        return "—"
-    tags = []
-    for key, label in CAP_LABELS:
-        value = caps.get(key)
-        if value in (True, "partial"):
-            tags.append(label + ("*" if value == "partial" else ""))
+    tags = [label for key, label in CAP_LABELS if caps.get(key) is True]
     return " · ".join(tags) if tags else "—"
 
 

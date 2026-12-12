@@ -163,6 +163,27 @@ def esc(text: str) -> str:
     return (text or "—").replace("|", "\\|").replace("\n", " ")
 
 
+# 能力标签：仅从公开文档推断，非实测结论。带 * 表示部分支持。
+CAP_LABELS = [
+    ("private", "私域"),
+    ("fullstack", "全栈"),
+    ("api", "API"),
+    ("compress", "压缩"),
+]
+
+
+def cap_tags(entry: dict) -> str:
+    caps = entry.get("caps") or {}
+    if not caps:
+        return "—"
+    tags = []
+    for key, label in CAP_LABELS:
+        value = caps.get(key)
+        if value in (True, "partial"):
+            tags.append(label + ("*" if value == "partial" else ""))
+    return " · ".join(tags) if tags else "—"
+
+
 def render_row(entry: dict) -> str:
     project = f"[{entry['name']}]({entry['url']})"
     upstream = f"[{entry['upstream']}]({entry['upstream_url']}) ⭐{human_stars(entry.get('upstream_stars'))}"
@@ -174,7 +195,7 @@ def render_row(entry: dict) -> str:
 
     row = (
         f"| {project} | {upstream} | {human_license(entry.get('license'))} "
-        f"| {esc(entry.get('why'))} |"
+        f"| {esc(entry.get('why'))} | {cap_tags(entry)} |"
     )
     if PUBLISH_SCENARIO:
         row += f" {esc(entry.get('scenario'))} |"
@@ -186,12 +207,12 @@ def render_row(entry: dict) -> str:
 PUBLISH_SCENARIO = False
 
 TABLE_HEADER = (
-    "| 项目 | 上游 | 许可证 | 为什么收录 |\n"
-    "|---|---|---|---|"
+    "| 项目 | 上游 | 许可证 | 为什么收录 | 能力 |\n"
+    "|---|---|---|---|---|"
 )
 TABLE_HEADER_WITH_SCENARIO = (
-    "| 项目 | 上游 | 许可证 | 为什么收录 | 实践 |\n"
-    "|---|---|---|---|---|"
+    "| 项目 | 上游 | 许可证 | 为什么收录 | 能力 | 实践 |\n"
+    "|---|---|---|---|---|---|"
 )
 
 ARCHIVE_HEADER = "| 项目 | 说明 |\n|---|---|"

@@ -5,6 +5,11 @@
 
 中国移动宁夏公司 · 大模型落地与应用侧
 
+> ⚠️ **免责声明（先读这段）**
+> 本账号由个人（`lisinan`）独立维护，是**个人技术收藏与整理**，不是公司账号、不是公司项目、也不代表任何单位的官方立场。
+> 此处提及「中国移动宁夏公司」**仅用于说明维护者的职业背景**，不构成该公司对本账号内容的认可、背书或授权；账号内容与该公司无关，不含任何公司内部资料、商业信息或未公开数据。
+> 详见文末 [免责声明与使用条款](#免责声明与使用条款)。
+
 ---
 
 ## 关于这个账号
@@ -23,54 +28,64 @@
 
 模型上线的核心战场。先选一个 serving 基线跑通，再谈优化。
 
+<!-- sync:推理服务 -->
 | 项目 | 上游 | 许可证 | 为什么收录 | 实践 |
 |---|---|---|---|---|
-| [vLLM](https://github.com/nxcmcc/vllm) | [vllm-project](https://github.com/vllm-project/vllm) ⭐98.7k | Apache-2.0 | 高吞吐 serving 事实基线，PagedAttention / 连续批处理；生态兼容性最好 | 📝 待补 |
-| [SGLang](https://github.com/nxcmcc/sglang) | [sgl-project](https://github.com/sgl-project/sglang) ⭐39.7k | Apache-2.0 | RadixAttention + 前缀缓存，长上下文与结构化输出场景更省 | 📝 待补 |
-| [DeepInfer](https://github.com/nxcmcc/DeepInfer) | [deepseek-ai](https://github.com/deepseek-ai/DeepInfer) ⭐28.0k | Apache-2.0 | DeepSeek 官方大规模推理框架，MoE / 超长序列的第一手参考 | 📝 待补 |
-| [MindIE-LLM](https://github.com/nxcmcc/MindIE-LLM) | [Ascend](https://github.com/Ascend/MindIE-LLM) ⭐30 | 昇腾自有许可 | **昇腾 NPU 推理主路径**，国产算力替代必看 | 📝 待补 |
-| [gpustack](https://github.com/nxcmcc/gpustack) | [gpustack](https://github.com/gpustack/gpustack) ⭐6.2k | Apache-2.0 | 集群级 GPU 管理 + 一键起 vLLM/SGLang，同时覆盖 CUDA / ROCm / 昇腾 | 📝 待补 |
+| [vllm](https://github.com/nxcmcc/vllm) | [vllm-project/vllm](https://github.com/vllm-project/vllm) ⭐98.7k | Apache-2.0 | 高吞吐 serving 事实基线，PagedAttention / 连续批处理；生态兼容性最好 | 📝 待补 |
+| [sglang](https://github.com/nxcmcc/sglang) | [sgl-project/sglang](https://github.com/sgl-project/sglang) ⭐39.7k | Apache-2.0 | RadixAttention + 前缀缓存，长上下文与结构化输出场景更省 | 📝 待补 |
+| [DeepInfer](https://github.com/nxcmcc/DeepInfer) | [deepseek-ai/DeepInfer](https://github.com/deepseek-ai/DeepInfer) ⭐28.0k | Apache-2.0 | DeepSeek 官方大规模推理框架，MoE / 超长序列的第一手参考 | 📝 待补 |
+| [MindIE-LLM](https://github.com/nxcmcc/MindIE-LLM) | [Ascend/MindIE-LLM](https://github.com/Ascend/MindIE-LLM) ⭐30 | 自定义/附加条款 | **昇腾 NPU 推理主路径**，国产算力替代必看 | 📝 待补 |
+| [gpustack](https://github.com/nxcmcc/gpustack) | [gpustack/gpustack](https://github.com/gpustack/gpustack) ⭐6.2k | Apache-2.0 | 集群级 GPU 管理 + 一键起 vLLM/SGLang，同时覆盖 CUDA / ROCm / 昇腾 | 📝 待补 |
+<!-- sync:end -->
 
 **选型建议**：单机验证 → vLLM；长文本/多轮前缀复用 → SGLang；信创/昇腾 → MindIE-LLM；多机多卡运维成本高 → 直接上 gpustack。
 
 ## 二、微调与算子优化
 
+<!-- sync:微调与算子 -->
 | 项目 | 上游 | 许可证 | 为什么收录 | 实践 |
 |---|---|---|---|---|
-| [LlamaFactory](https://github.com/nxcmcc/LlamaFactory) | [hiyouga](https://github.com/hiyouga/LlamaFactory) ⭐76.5k | Apache-2.0 | 100+ LLM/VLM 统一微调入口，LoRA/QLoRA/DPO 开箱可用，性价比最高的起点 | 📝 待补 |
-| [tilelang](https://github.com/nxcmcc/tilelang) | [tile-ai](https://github.com/tile-ai/tilelang) ⭐9.1k | 自定义许可 | 用 Python DSL 写 GPU/NPU kernel，算子级性能调优的现代方案 | 📝 待补 |
+| [LlamaFactory](https://github.com/nxcmcc/LlamaFactory) | [hiyouga/LlamaFactory](https://github.com/hiyouga/LlamaFactory) ⭐76.5k | Apache-2.0 | 100+ LLM/VLM 统一微调入口，LoRA/QLoRA/DPO 开箱可用，性价比最高的起点 | 📝 待补 |
+| [tilelang](https://github.com/nxcmcc/tilelang) | [tile-ai/tilelang](https://github.com/tile-ai/tilelang) ⭐9.1k | 自定义/附加条款 | 用 Python DSL 写 GPU/NPU kernel，算子级性能调优的现代方案 | 📝 待补 |
+<!-- sync:end -->
 
 ## 三、RAG 与 LLM 应用平台
 
 面向业务的"能用起来"层。三者定位有重叠但侧重不同。
 
+<!-- sync:RAG与应用平台 -->
 | 项目 | 上游 | 许可证 | 为什么收录 | 实践 |
 |---|---|---|---|---|
-| [Dify](https://github.com/nxcmcc/dify) | [langgenius](https://github.com/langgenius/dify) ⭐162.9k | 附加条款（见 LICENSE） | 可视化工作流 + Agent + RAG 一体，业务方自助搭建的首选 | 📝 待补 |
-| [RAGFlow](https://github.com/nxcmcc/ragflow) | [infiniflow](https://github.com/infiniflow/ragflow) ⭐95.5k | Apache-2.0 | 深度文档理解（版面/表格/OCR）最强，复杂 PDF 知识库明显优于通用方案 | 📝 待补 |
-| [FastGPT](https://github.com/nxcmcc/FastGPT) | [labring](https://github.com/labring/FastGPT) ⭐30.2k | 附加条款（见 LICENSE） | 知识库问答流程最顺，MCP / 工作流编排轻量，适合快速交付 | 📝 待补 |
+| [dify](https://github.com/nxcmcc/dify) | [langgenius/dify](https://github.com/langgenius/dify) ⭐162.9k | 自定义/附加条款 | 可视化工作流 + Agent + RAG 一体，业务方自助搭建的首选 | 📝 待补 |
+| [ragflow](https://github.com/nxcmcc/ragflow) | [infiniflow/ragflow](https://github.com/infiniflow/ragflow) ⭐95.5k | Apache-2.0 | 深度文档理解（版面/表格/OCR）最强，复杂 PDF 知识库明显优于通用方案 | 📝 待补 |
+| [FastGPT](https://github.com/nxcmcc/FastGPT) | [labring/FastGPT](https://github.com/labring/FastGPT) ⭐30.2k | 自定义/附加条款 | 知识库问答流程最顺，MCP / 工作流编排轻量，适合快速交付 | 📝 待补 |
+<!-- sync:end -->
 
 > 许可提醒：Dify / FastGPT 带额外商用条款（多租户 SaaS、logo 等限制），对外交付前务必读 LICENSE。
 
 ## 四、Agent 框架与工具链
 
+<!-- sync:Agent框架 -->
 | 项目 | 上游 | 许可证 | 为什么收录 | 实践 |
 |---|---|---|---|---|
-| [deepseek-harness](https://github.com/nxcmcc/deepseek-harness) | [deepseek-ai](https://github.com/deepseek-ai/deepseek-harness) ⭐293.6k | MIT | "一切皆插件"的 Agent 运行时，架构参考价值极高 | 📝 待补 |
-| [langchain](https://github.com/nxcmcc/langchain) | [langchain-ai](https://github.com/langchain-ai/langchain) ⭐150.7k | MIT | 模型/工具/检索的统一抽象层，生态最广，适合做集成层 | 📝 待补 |
-| [pi](https://github.com/nxcmcc/pi) | [earendil-works](https://github.com/earendil-works/pi) ⭐126.8k | MIT | 统一 LLM API + Agent 循环 + TUI 的编码 Agent 工具箱，可扩展性设计值得学 | 📝 待补 |
-| [langgraph](https://github.com/nxcmcc/langgraph) | [langchain-ai](https://github.com/langchain-ai/langgraph) ⭐46.2k | MIT | 有状态的图式编排，多 Agent / 人工介入 / 断点续跑，生产级 Agent 首选 | 📝 待补 |
-| [awesome-deepseek-agent](https://github.com/nxcmcc/awesome-deepseek-agent) | [deepseek-ai](https://github.com/deepseek-ai/awesome-deepseek-agent) ⭐6.5k | — | 官方整理的 Agent 生态索引，找周边工具从这里起步 | — |
+| [deepseek-harness](https://github.com/nxcmcc/deepseek-harness) | [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) ⭐293.6k | MIT | 「一切皆插件」的 Agent 运行时，架构参考价值极高 | 📝 待补 |
+| [langchain](https://github.com/nxcmcc/langchain) | [langchain-ai/langchain](https://github.com/langchain-ai/langchain) ⭐150.7k | MIT | 模型/工具/检索的统一抽象层，生态最广，适合做集成层 | 📝 待补 |
+| [pi](https://github.com/nxcmcc/pi) | [earendil-works/pi](https://github.com/earendil-works/pi) ⭐126.8k | MIT | 统一 LLM API + Agent 循环 + TUI 的编码 Agent 工具箱，可扩展性设计值得学 | 📝 待补 |
+| [langgraph](https://github.com/nxcmcc/langgraph) | [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) ⭐46.2k | MIT | 有状态的图式编排，多 Agent / 人工介入 / 断点续跑，生产级 Agent 首选 | 📝 待补 |
+| [awesome-deepseek-agent](https://github.com/nxcmcc/awesome-deepseek-agent) | [deepseek-ai/awesome-deepseek-agent](https://github.com/deepseek-ai/awesome-deepseek-agent) ⭐6.5k | 自定义/附加条款 | 官方整理的 Agent 生态索引，找周边工具从这里起步 | 📝 待补 |
+<!-- sync:end -->
 
 **学习路径建议**：先 langchain 建立抽象认知 → 再用 langgraph 把流程写成图 → 别一上手就搭多 Agent 系统。
 
 ## 五、模型获取与多模态
 
+<!-- sync:模型与工具链 -->
 | 项目 | 上游 | 许可证 | 为什么收录 | 实践 |
 |---|---|---|---|---|
-| [modelscope](https://github.com/nxcmcc/modelscope) | [modelscope](https://github.com/modelscope/modelscope) ⭐9.3k | Apache-2.0 | 国内网络下模型/数据集获取最稳，`modelscope download` 直连 | 📝 待补 |
-| [huggingface_hub](https://github.com/nxcmcc/huggingface_hub) | [huggingface](https://github.com/huggingface/huggingface_hub) ⭐4.1k | Apache-2.0 | 国际模型源的标准客户端，`hf` 命令行 + 镜像加速 | 📝 待补 |
-| [ComfyUI](https://github.com/nxcmcc/ComfyUI) | [Comfy-Org](https://github.com/Comfy-Org/ComfyUI) ⭐151.0k | GPL-3.0 | 节点式扩散模型工作流，图像/视频生成的事实标准；**GPL-3.0，商用需评估** | 📝 待补 |
+| [modelscope](https://github.com/nxcmcc/modelscope) | [modelscope/modelscope](https://github.com/modelscope/modelscope) ⭐9.3k | Apache-2.0 | 国内网络下模型/数据集获取最稳，`modelscope download` 直连 | 📝 待补 |
+| [huggingface_hub](https://github.com/nxcmcc/huggingface_hub) | [huggingface/huggingface_hub](https://github.com/huggingface/huggingface_hub) ⭐4.1k | Apache-2.0 | 国际模型源的标准客户端，`hf` 命令行 + 镜像加速 | 📝 待补 |
+| [ComfyUI](https://github.com/nxcmcc/ComfyUI) | [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI) ⭐150.9k | GPL-3.0 | 节点式扩散模型工作流，图像/视频生成的事实标准；**GPL-3.0，商用需评估** | 📝 待补 |
+<!-- sync:end -->
 
 ---
 
@@ -85,16 +100,50 @@
 
 ## 归档（不再维护）
 
+<!-- sync:归档 -->
 | 项目 | 说明 |
 |---|---|
 | [cka-pre](https://github.com/nxcmcc/cka-pre) | 2018 年 Kubernetes / CNCF 学习笔记，已归档为历史资料，与当前方向无关 |
+<!-- sync:end -->
 
 ---
 
 ## 致谢与声明
 
-- 本仓库收录的所有项目版权归各自上游作者与组织所有，请遵循对应 LICENSE（表中已标注，`附加条款` 类请务必自行确认商用边界）。
-- 本索引仅代表个人技术选型观点，与所在单位立场无关；未使用中国移动品牌与商标。
-- 结构化元数据（上游地址、许可证、star 数）：[`data/repos.json`](data/repos.json)。
+### 免责声明与使用条款
 
-<sub>Last updated: 2026-12-12 · 19 indexed projects</sub>
+**1. 账号身份**
+本账号（GitHub `nxcmcc`）与本站内容由个人以 `lisinan` 名义独立创建与维护，属个人技术兴趣项目，**非任何机构、企业或组织的官方账号**。
+
+**2. 与所在单位的关系**
+文中提及的「中国移动宁夏公司」**仅用于客观说明维护者的职业背景**，不代表、不暗示、也不构成该公司：
+
+- 对本账号任何内容的审核、认可、背书或推荐；
+- 与本账号存在任何合作、授权或雇佣之外的关联；
+- 对账号内容准确性、合法性或可用性承担任何责任。
+
+本账号全部观点为个人技术判断，与所在单位立场无关。
+
+**3. 品牌与商标**
+本账号**未使用**「中国移动」「China Mobile」「CMCC」等名称、Logo、商标或视觉标识作为账号名称、头像、标识或宣传素材；正文中出现的单位名称仅为背景陈述，不构成商标性使用。相关名称与商标权利归其权利人所有。
+
+**4. 内容边界**
+本账号**不包含**任何公司内部资料、客户数据、未公开的经营或网络信息、涉密内容。所有条目均基于公开可获取的开源仓库与公开文档整理。
+
+**5. 第三方项目与许可证**
+- 收录项目均为**上游项目的 fork**，版权归各上游作者与组织所有，使用请遵循对应 LICENSE（表中已标注，`自定义/附加条款` 类请务必自行确认商用边界与署名要求）；
+- 本索引不复制上游代码、不主张对上游项目的任何著作权；
+- 若权利人认为本索引的引用方式不当，提出后将于 3 个工作日内更正或删除。
+
+**6. 无担保与责任限制**
+本索引中的选型理由、部署建议、性能判断均为**个人经验与主观观点**，可能过时或有误，**不构成任何形式的技术承诺、选型保证或商业建议**。请自行验证后用于生产环境；因参考本索引产生的任何直接或间接损失，维护者不承担责任。
+
+**7. 数据准确性**
+表格中的 star 数、许可证、归档状态、相对上游的提交数由 [`scripts/sync.py`](scripts/sync.py) 每日通过 GitHub Actions 从 GitHub 公共 API 自动抓取，可能存在延迟或抓取失败；人工维护的选型理由存放在 [`data/repos.json`](data/repos.json)。
+
+**8. 授权与转载**
+本索引的原创文字（选型理由、笔记）采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权，转载或引用请注明出处并链回本仓库；第三方项目内容以各自 LICENSE 为准。
+
+<!-- sync:footer -->
+<sub>Last updated: 2026-12-12 · 18 indexed projects</sub>
+<!-- sync:end -->

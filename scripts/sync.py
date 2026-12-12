@@ -172,13 +172,24 @@ def render_row(entry: dict) -> str:
     if entry.get("archived"):
         upstream += " · 🗄 已归档"
 
-    return (
+    row = (
         f"| {project} | {upstream} | {human_license(entry.get('license'))} "
-        f"| {esc(entry.get('why'))} | {esc(entry.get('scenario'))} |"
+        f"| {esc(entry.get('why'))} |"
     )
+    if PUBLISH_SCENARIO:
+        row += f" {esc(entry.get('scenario'))} |"
+    return row
 
+
+# 渲染开关：实践笔记（scenario）涉及真实案例与业务数据，**默认不公开**。
+# 如需公开，改为 True 并确认字段内容已脱敏 —— 这是唯一的开关，不要绕过。
+PUBLISH_SCENARIO = False
 
 TABLE_HEADER = (
+    "| 项目 | 上游 | 许可证 | 为什么收录 |\n"
+    "|---|---|---|---|"
+)
+TABLE_HEADER_WITH_SCENARIO = (
     "| 项目 | 上游 | 许可证 | 为什么收录 | 实践 |\n"
     "|---|---|---|---|---|"
 )
@@ -192,7 +203,8 @@ def build_block(category: str, entries: list[dict]) -> str:
     if category == ARCHIVE_CATEGORY:
         rows = [f"| [{e['name']}]({e['url']}) | {esc(e.get('why'))} |" for e in entries]
         return "\n".join([ARCHIVE_HEADER, *rows])
-    return "\n".join([TABLE_HEADER, *(render_row(e) for e in entries)])
+    return "\n".join([TABLE_HEADER_WITH_SCENARIO if PUBLISH_SCENARIO else TABLE_HEADER,
+                     *(render_row(e) for e in entries)])
 
 
 def build_footer(entries: list[dict]) -> str:

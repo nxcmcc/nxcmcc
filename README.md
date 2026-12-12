@@ -68,7 +68,7 @@
 <!-- sync:Agent框架 -->
 | 项目 | 上游 | 许可证 | 为什么收录 | 实践 |
 |---|---|---|---|---|
-| [deepseek-harness](https://github.com/nxcmcc/deepseek-harness) | [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) ⭐293.6k | MIT | 「一切皆插件」的 Agent 运行时，架构参考价值极高 | 📝 待补 |
+| [deepseek-harness](https://github.com/nxcmcc/deepseek-harness) | [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) ⭐293.7k | MIT | 「一切皆插件」的 Agent 运行时，架构参考价值极高 | 📝 待补 |
 | [langchain](https://github.com/nxcmcc/langchain) | [langchain-ai/langchain](https://github.com/langchain-ai/langchain) ⭐150.7k | MIT | 模型/工具/检索的统一抽象层，生态最广，适合做集成层 | 📝 待补 |
 | [pi](https://github.com/nxcmcc/pi) | [earendil-works/pi](https://github.com/earendil-works/pi) ⭐126.8k | MIT | 统一 LLM API + Agent 循环 + TUI 的编码 Agent 工具箱，可扩展性设计值得学 | 📝 待补 |
 | [langgraph](https://github.com/nxcmcc/langgraph) | [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) ⭐46.2k | MIT | 有状态的图式编排，多 Agent / 人工介入 / 断点续跑，生产级 Agent 首选 | 📝 待补 |

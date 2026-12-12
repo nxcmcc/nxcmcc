@@ -9,13 +9,14 @@
     "why": "高吞吐 serving 事实基线，PagedAttention / 连续批处理；生态兼容性最好",
     "scenario": "📝 待补",
     "notes": null,
-    "upstream_stars": 98677,
+    "upstream_stars": 98678,
     "license": "Apache-2.0",
     "lang": "Python",
     "archived": false,
     "ahead_by": 0,
     "upstream_pushed": "2026-12-12",
-    "my_pushed": "2026-08-13"
+    "my_pushed": "2026-08-13",
+    "behind_by": 7557
   },
   {
     "name": "sglang",
@@ -33,7 +34,8 @@
     "archived": false,
     "ahead_by": 0,
     "upstream_pushed": "2026-12-12",
-    "my_pushed": "2026-08-13"
+    "my_pushed": "2026-08-13",
+    "behind_by": 8299
   },
   {
     "name": "DeepInfer",
@@ -51,7 +53,8 @@
     "archived": false,
     "ahead_by": 0,
     "upstream_pushed": "2026-12-10",
-    "my_pushed": "2026-10-21"
+    "my_pushed": "2026-10-21",
+    "behind_by": 6
   },
   {
     "name": "MindIE-LLM",
@@ -69,7 +72,8 @@
     "archived": false,
     "ahead_by": 0,
     "upstream_pushed": "2026-11-19",
-    "my_pushed": "2026-08-12"
+    "my_pushed": "2026-08-12",
+    "behind_by": 2
   },
   {
     "name": "gpustack",
@@ -87,7 +91,8 @@
     "archived": false,
     "ahead_by": 0,
     "upstream_pushed": "2026-12-12",
-    "my_pushed": "2026-09-15"
+    "my_pushed": "2026-09-15",
+    "behind_by": 608
   },
   {
     "name": "LlamaFactory",
@@ -99,13 +104,14 @@
     "why": "100+ LLM/VLM 统一微调入口，LoRA/QLoRA/DPO 开箱可用，性价比最高的起点",
     "scenario": "📝 待补",
     "notes": null,
-    "upstream_stars": 76506,
+    "upstream_stars": 76508,
     "license": "Apache-2.0",
     "lang": "Python",
     "archived": false,
     "ahead_by": 0,
     "upstream_pushed": "2026-12-11",
-    "my_pushed": "2026-08-10"
+    "my_pushed": "2026-08-10",
+    "behind_by": 61
   },
   {
     "name": "tilelang",
@@ -123,7 +129,8 @@
     "archived": false,
     "ahead_by": 0,
     "upstream_pushed": "2026-12-10",
-    "my_pushed": "2026-08-13"
+    "my_pushed": "2026-08-13",
+    "behind_by": 421
   },
   {
     "name": "dify",
@@ -141,7 +148,8 @@
     "archived": false,
     "ahead_by": 0,
     "upstream_pushed": "2026-12-12",
-    "my_pushed": "2026-08-13"
+    "my_pushed": "2026-08-13",
+    "behind_by": 3643
   },
   {
     "name": "ragflow",
@@ -159,7 +167,8 @@
     "archived": false,
     "ahead_by": 0,
     "upstream_pushed": "2026-12-12",
-    "my_pushed": "2026-08-14"
+    "my_pushed": "2026-08-14",
+    "behind_by": 3418
   },
   {
     "name": "FastGPT",
@@ -177,7 +186,8 @@
     "archived": false,
     "ahead_by": 0,
     "upstream_pushed": "2026-12-12",
-    "my_pushed": "2026-08-13"
+    "my_pushed": "2026-08-13",
+    "behind_by": 1109
   },
   {
     "name": "deepseek-harness",
@@ -189,13 +199,14 @@
     "why": "「一切皆插件」的 Agent 运行时，架构参考价值极高",
     "scenario": "📝 待补",
     "notes": null,
-    "upstream_stars": 293650,
+    "upstream_stars": 293653,
     "license": "MIT",
     "lang": "TypeScript",
     "archived": false,
     "ahead_by": 0,
     "upstream_pushed": "2026-12-11",
-    "my_pushed": "2026-08-13"
+    "my_pushed": "2026-08-13",
+    "behind_by": 19310
   },
   {
     "name": "langchain",
@@ -207,13 +218,14 @@
     "why": "模型/工具/检索的统一抽象层，生态最广，适合做集成层",
     "scenario": "📝 待补",
     "notes": null,
-    "upstream_stars": 150677,
+    "upstream_stars": 150680,
     "license": "MIT",
     "lang": "Python",
     "archived": false,
     "ahead_by": 0,
     "upstream_pushed": "2026-12-12",
-    "my_pushed": "2026-08-13"
+    "my_pushed": "2026-08-13",
+    "behind_by": 814
   },
   {
     "name": "pi",
@@ -225,13 +237,14 @@
     "why": "统一 LLM API + Agent 循环 + TUI 的编码 Agent 工具箱，可扩展性设计值得学",
     "scenario": "📝 待补",
     "notes": null,
-    "upstream_stars": 126826,
+    "upstream_stars": 126829,
     "license": "MIT",
     "lang": "TypeScript",
     "archived": false,
     "ahead_by": 0,
     "upstream_pushed": "2026-12-12",
-    "my_pushed": "2026-08-13"
+    "my_pushed": "2026-08-13",
+    "behind_by": 6666
   },
   {
     "name": "langgraph",
@@ -243,13 +256,14 @@
     "why": "有状态的图式编排，多 Agent / 人工介入 / 断点续跑，生产级 Agent 首选",
     "scenario": "📝 待补",
     "notes": null,
-    "upstream_stars": 46210,
+    "upstream_stars": 46211,
     "license": "MIT",
     "lang": "Python",
     "archived": false,
     "ahead_by": 0,
     "upstream_pushed": "2026-12-12",
-    "my_pushed": "2026-08-12"
+    "my_pushed": "2026-08-12",
+    "behind_by": 376
   },
   {
     "name": "awesome-deepseek-agent",
@@ -267,7 +281,8 @@
     "archived": false,
     "ahead_by": 0,
     "upstream_pushed": "2026-09-17",
-    "my_pushed": "2026-06-17"
+    "my_pushed": "2026-06-17",
+    "behind_by": 5
   },
   {
     "name": "modelscope",
@@ -285,7 +300,8 @@
     "archived": false,
     "ahead_by": 0,
     "upstream_pushed": "2026-11-26",
-    "my_pushed": "2026-08-04"
+    "my_pushed": "2026-08-04",
+    "behind_by": 36
   },
   {
     "name": "huggingface_hub",
@@ -303,7 +319,8 @@
     "archived": false,
     "ahead_by": 0,
     "upstream_pushed": "2026-12-12",
-    "my_pushed": "2026-08-12"
+    "my_pushed": "2026-08-12",
+    "behind_by": 402
   },
   {
     "name": "ComfyUI",
@@ -321,7 +338,8 @@
     "archived": false,
     "ahead_by": 0,
     "upstream_pushed": "2026-12-12",
-    "my_pushed": "2026-08-13"
+    "my_pushed": "2026-08-13",
+    "behind_by": 774
   },
   {
     "name": "cka-pre",
@@ -339,6 +357,7 @@
     "archived": false,
     "ahead_by": 0,
     "upstream_pushed": "2018-03-27",
-    "my_pushed": "2018-03-27"
+    "my_pushed": "2018-03-27",
+    "behind_by": 0
   }
 ]

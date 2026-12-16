@@ -71,7 +71,7 @@
 <!-- sync:RAG与应用平台 -->
 | 项目 | 上游 | 许可证 | 为什么收录 | 能力 |
 |---|---|---|---|---|
-| [dify](https://github.com/nxcmcc/dify) | [langgenius/dify](https://github.com/langgenius/dify) ⭐163.1k | 自定义/附加条款 | 可视化工作流 + Agent + RAG 一体，业务方自助搭建的首选 | 整站 |
+| [dify](https://github.com/nxcmcc/dify) | [langgenius/dify](https://github.com/langgenius/dify) ⭐163.2k | 自定义/附加条款 | 可视化工作流 + Agent + RAG 一体，业务方自助搭建的首选 | 整站 |
 | [ragflow](https://github.com/nxcmcc/ragflow) | [infiniflow/ragflow](https://github.com/infiniflow/ragflow) ⭐95.6k | Apache-2.0 | 深度文档理解（版面/表格/OCR）最强，复杂 PDF 知识库明显优于通用方案 | 整站 · OpenAI 兼容 |
 | [FastGPT](https://github.com/nxcmcc/FastGPT) | [labring/FastGPT](https://github.com/labring/FastGPT) ⭐30.2k | 自定义/附加条款 | 知识库问答流程最顺，MCP / 工作流编排轻量，适合快速交付 | 整站 · OpenAI 兼容 |
 <!-- sync:end -->
@@ -83,9 +83,9 @@
 <!-- sync:Agent框架 -->
 | 项目 | 上游 | 许可证 | 为什么收录 | 能力 |
 |---|---|---|---|---|
-| [deepseek-harness](https://github.com/nxcmcc/deepseek-harness) | [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) ⭐295.6k | MIT | 「一切皆插件」的 Agent 运行时，架构参考价值极高 | — |
-| [langchain](https://github.com/nxcmcc/langchain) | [langchain-ai/langchain](https://github.com/langchain-ai/langchain) ⭐150.8k | MIT | 模型/工具/检索的统一抽象层，生态最广，适合做集成层 | — |
-| [pi](https://github.com/nxcmcc/pi) | [earendil-works/pi](https://github.com/earendil-works/pi) ⭐127.3k | MIT | 统一 LLM API + Agent 循环 + TUI 的编码 Agent 工具箱，可扩展性设计值得学 | — |
+| [deepseek-harness](https://github.com/nxcmcc/deepseek-harness) | [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) ⭐295.9k | MIT | 「一切皆插件」的 Agent 运行时，架构参考价值极高 | — |
+| [langchain](https://github.com/nxcmcc/langchain) | [langchain-ai/langchain](https://github.com/langchain-ai/langchain) ⭐150.9k | MIT | 模型/工具/检索的统一抽象层，生态最广，适合做集成层 | — |
+| [pi](https://github.com/nxcmcc/pi) | [earendil-works/pi](https://github.com/earendil-works/pi) ⭐127.4k | MIT | 统一 LLM API + Agent 循环 + TUI 的编码 Agent 工具箱，可扩展性设计值得学 | — |
 | [langgraph](https://github.com/nxcmcc/langgraph) | [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) ⭐46.4k | MIT | 有状态的图式编排，多 Agent / 人工介入 / 断点续跑，生产级 Agent 首选 | — |
 | [awesome-deepseek-agent](https://github.com/nxcmcc/awesome-deepseek-agent) | [deepseek-ai/awesome-deepseek-agent](https://github.com/deepseek-ai/awesome-deepseek-agent) ⭐6.5k | 自定义/附加条款 | 官方整理的 Agent 生态索引，找周边工具从这里起步 | — |
 <!-- sync:end -->
@@ -99,7 +99,7 @@
 |---|---|---|---|---|
 | [modelscope](https://github.com/nxcmcc/modelscope) | [modelscope/modelscope](https://github.com/modelscope/modelscope) ⭐9.3k | Apache-2.0 | 国内网络下模型/数据集获取最稳，`modelscope download` 直连 | — |
 | [huggingface_hub](https://github.com/nxcmcc/huggingface_hub) | [huggingface/huggingface_hub](https://github.com/huggingface/huggingface_hub) ⭐4.1k | Apache-2.0 | 国际模型源的标准客户端，`hf` 命令行 + 镜像加速 | — |
-| [ComfyUI](https://github.com/nxcmcc/ComfyUI) | [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI) ⭐151.5k | GPL-3.0 | 节点式扩散模型工作流，图像/视频生成的事实标准；**GPL-3.0，商用需评估** | 整站 |
+| [ComfyUI](https://github.com/nxcmcc/ComfyUI) | [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI) ⭐151.6k | GPL-3.0 | 节点式扩散模型工作流，图像/视频生成的事实标准；**GPL-3.0，商用需评估** | 整站 |
 <!-- sync:end -->
 
 ## 六、推理集群（负载分担 / 排队 / 认证）
@@ -185,5 +185,5 @@
 本索引的原创文字（选型理由、笔记）采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权，转载或引用请注明出处并链回本仓库；第三方项目内容以各自 LICENSE 为准。
 
 <!-- sync:footer -->
-<sub>Last updated: 2026-12-15 · 24 indexed projects</sub>
+<sub>Last updated: 2026-12-16 · 24 indexed projects</sub>
 <!-- sync:end -->

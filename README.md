@@ -46,8 +46,8 @@
 <!-- sync:推理服务 -->
 | 项目 | 上游 | 许可证 | 为什么收录 | 能力 |
 |---|---|---|---|---|
-| [vllm](https://github.com/nxcmcc/vllm) | [vllm-project/vllm](https://github.com/vllm-project/vllm) ⭐99.0k | Apache-2.0 | 高吞吐 serving 事实基线，PagedAttention / 连续批处理；生态兼容性最好 | OpenAI 兼容 · 内置量化 |
-| [sglang](https://github.com/nxcmcc/sglang) | [sgl-project/sglang](https://github.com/sgl-project/sglang) ⭐39.9k | Apache-2.0 | RadixAttention + 前缀缓存，长上下文与结构化输出场景更省 | OpenAI 兼容 · 内置量化 |
+| [vllm](https://github.com/nxcmcc/vllm) | [vllm-project/vllm](https://github.com/vllm-project/vllm) ⭐99.1k | Apache-2.0 | 高吞吐 serving 事实基线，PagedAttention / 连续批处理；生态兼容性最好 | OpenAI 兼容 · 内置量化 |
+| [sglang](https://github.com/nxcmcc/sglang) | [sgl-project/sglang](https://github.com/sgl-project/sglang) ⭐40.0k | Apache-2.0 | RadixAttention + 前缀缓存，长上下文与结构化输出场景更省 | OpenAI 兼容 · 内置量化 |
 | [DeepInfer](https://github.com/nxcmcc/DeepInfer) | [deepseek-ai/DeepInfer](https://github.com/deepseek-ai/DeepInfer) ⭐28.1k | Apache-2.0 | DeepSeek 官方大规模推理框架，MoE / 超长序列的第一手参考 | OpenAI 兼容 |
 | [MindIE-LLM](https://github.com/nxcmcc/MindIE-LLM) | [Ascend/MindIE-LLM](https://github.com/Ascend/MindIE-LLM) ⭐30 | 自定义/附加条款 | **昇腾 NPU 推理主路径**，国产算力替代必看 | OpenAI 兼容 · 内置量化 |
 | [gpustack](https://github.com/nxcmcc/gpustack) | [gpustack/gpustack](https://github.com/gpustack/gpustack) ⭐6.2k | Apache-2.0 | 集群级 GPU 管理 + 一键起 vLLM/SGLang，同时覆盖 CUDA / ROCm / 昇腾 | 整站 · OpenAI 兼容 |
@@ -71,8 +71,8 @@
 <!-- sync:RAG与应用平台 -->
 | 项目 | 上游 | 许可证 | 为什么收录 | 能力 |
 |---|---|---|---|---|
-| [dify](https://github.com/nxcmcc/dify) | [langgenius/dify](https://github.com/langgenius/dify) ⭐163.2k | 自定义/附加条款 | 可视化工作流 + Agent + RAG 一体，业务方自助搭建的首选 | 整站 |
-| [ragflow](https://github.com/nxcmcc/ragflow) | [infiniflow/ragflow](https://github.com/infiniflow/ragflow) ⭐95.6k | Apache-2.0 | 深度文档理解（版面/表格/OCR）最强，复杂 PDF 知识库明显优于通用方案 | 整站 · OpenAI 兼容 |
+| [dify](https://github.com/nxcmcc/dify) | [langgenius/dify](https://github.com/langgenius/dify) ⭐163.3k | 自定义/附加条款 | 可视化工作流 + Agent + RAG 一体，业务方自助搭建的首选 | 整站 |
+| [ragflow](https://github.com/nxcmcc/ragflow) | [infiniflow/ragflow](https://github.com/infiniflow/ragflow) ⭐95.7k | Apache-2.0 | 深度文档理解（版面/表格/OCR）最强，复杂 PDF 知识库明显优于通用方案 | 整站 · OpenAI 兼容 |
 | [FastGPT](https://github.com/nxcmcc/FastGPT) | [labring/FastGPT](https://github.com/labring/FastGPT) ⭐30.2k | 自定义/附加条款 | 知识库问答流程最顺，MCP / 工作流编排轻量，适合快速交付 | 整站 · OpenAI 兼容 |
 <!-- sync:end -->
 
@@ -83,10 +83,10 @@
 <!-- sync:Agent框架 -->
 | 项目 | 上游 | 许可证 | 为什么收录 | 能力 |
 |---|---|---|---|---|
-| [deepseek-harness](https://github.com/nxcmcc/deepseek-harness) | [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) ⭐296.4k | MIT | 「一切皆插件」的 Agent 运行时，架构参考价值极高 | — |
+| [deepseek-harness](https://github.com/nxcmcc/deepseek-harness) | [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) ⭐296.9k | MIT | 「一切皆插件」的 Agent 运行时，架构参考价值极高 | — |
 | [langchain](https://github.com/nxcmcc/langchain) | [langchain-ai/langchain](https://github.com/langchain-ai/langchain) ⭐150.9k | MIT | 模型/工具/检索的统一抽象层，生态最广，适合做集成层 | — |
-| [pi](https://github.com/nxcmcc/pi) | [earendil-works/pi](https://github.com/earendil-works/pi) ⭐127.5k | MIT | 统一 LLM API + Agent 循环 + TUI 的编码 Agent 工具箱，可扩展性设计值得学 | — |
-| [langgraph](https://github.com/nxcmcc/langgraph) | [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) ⭐46.4k | MIT | 有状态的图式编排，多 Agent / 人工介入 / 断点续跑，生产级 Agent 首选 | — |
+| [pi](https://github.com/nxcmcc/pi) | [earendil-works/pi](https://github.com/earendil-works/pi) ⭐127.6k | MIT | 统一 LLM API + Agent 循环 + TUI 的编码 Agent 工具箱，可扩展性设计值得学 | — |
+| [langgraph](https://github.com/nxcmcc/langgraph) | [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) ⭐46.5k | MIT | 有状态的图式编排，多 Agent / 人工介入 / 断点续跑，生产级 Agent 首选 | — |
 | [awesome-deepseek-agent](https://github.com/nxcmcc/awesome-deepseek-agent) | [deepseek-ai/awesome-deepseek-agent](https://github.com/deepseek-ai/awesome-deepseek-agent) ⭐6.5k | 自定义/附加条款 | 官方整理的 Agent 生态索引，找周边工具从这里起步 | — |
 <!-- sync:end -->
 
@@ -98,8 +98,8 @@
 | 项目 | 上游 | 许可证 | 为什么收录 | 能力 |
 |---|---|---|---|---|
 | [modelscope](https://github.com/nxcmcc/modelscope) | [modelscope/modelscope](https://github.com/modelscope/modelscope) ⭐9.3k | Apache-2.0 | 国内网络下模型/数据集获取最稳，`modelscope download` 直连 | — |
-| [huggingface_hub](https://github.com/nxcmcc/huggingface_hub) | [huggingface/huggingface_hub](https://github.com/huggingface/huggingface_hub) ⭐4.1k | Apache-2.0 | 国际模型源的标准客户端，`hf` 命令行 + 镜像加速 | — |
-| [ComfyUI](https://github.com/nxcmcc/ComfyUI) | [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI) ⭐151.7k | GPL-3.0 | 节点式扩散模型工作流，图像/视频生成的事实标准；**GPL-3.0，商用需评估** | 整站 |
+| [huggingface_hub](https://github.com/nxcmcc/huggingface_hub) | [huggingface/huggingface_hub](https://github.com/huggingface/huggingface_hub) ⭐4.2k | Apache-2.0 | 国际模型源的标准客户端，`hf` 命令行 + 镜像加速 | — |
+| [ComfyUI](https://github.com/nxcmcc/ComfyUI) | [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI) ⭐151.8k | GPL-3.0 | 节点式扩散模型工作流，图像/视频生成的事实标准；**GPL-3.0，商用需评估** | 整站 |
 <!-- sync:end -->
 
 ## 六、推理集群（负载分担 / 排队 / 认证）
@@ -113,8 +113,8 @@
 <!-- sync:推理集群 -->
 | 项目 | 上游 | 许可证 | 为什么收录 | 能力 |
 |---|---|---|---|---|
-| [litellm](https://github.com/nxcmcc/litellm) | [BerriAI/litellm](https://github.com/BerriAI/litellm) ⭐65.2k | 自定义/附加条款 | **L1 接入层**：虚拟 key + 预算 + 限流 + 多上游 fallback，一周内能对外发 key；注意它的负载均衡是权重/轮询级，**不理解 KV cache** | OpenAI 兼容 |
-| [gateway-api-inference-extension](https://github.com/nxcmcc/gateway-api-inference-extension) | [kubernetes-sigs/gateway-api-inference-extension](https://github.com/kubernetes-sigs/gateway-api-inference-extension) ⭐817 | Apache-2.0 | **L2 事实标准**：Gateway API 的推理扩展（EPP），按 KV cache 亲和与队列深度挑选副本；star 少但它是 spec | K8s 原生 |
+| [litellm](https://github.com/nxcmcc/litellm) | [BerriAI/litellm](https://github.com/BerriAI/litellm) ⭐65.3k | 自定义/附加条款 | **L1 接入层**：虚拟 key + 预算 + 限流 + 多上游 fallback，一周内能对外发 key；注意它的负载均衡是权重/轮询级，**不理解 KV cache** | OpenAI 兼容 |
+| [gateway-api-inference-extension](https://github.com/nxcmcc/gateway-api-inference-extension) | [kubernetes-sigs/gateway-api-inference-extension](https://github.com/kubernetes-sigs/gateway-api-inference-extension) ⭐818 | Apache-2.0 | **L2 事实标准**：Gateway API 的推理扩展（EPP），按 KV cache 亲和与队列深度挑选副本；star 少但它是 spec | K8s 原生 |
 | [aibrix](https://github.com/nxcmcc/aibrix) | [vllm-project/aibrix](https://github.com/vllm-project/aibrix) ⭐5.3k | Apache-2.0 | **L2 实现**：云原生 LLM 基础设施，KV-aware 路由 + 分布式 KV cache + GPU 池化；Go 实现，比 llm-d 轻 | K8s 原生 |
 | [Mooncake](https://github.com/nxcmcc/Mooncake) | [kvcache-ai/Mooncake](https://github.com/kvcache-ai/Mooncake) ⭐7.3k | Apache-2.0 | **L2 存储地基**：KVCache 池化与传输引擎，PD 分离的前置条件；国产 Kimi 系，信创友好 | — |
 | [kueue](https://github.com/nxcmcc/kueue) | [kubernetes-sigs/kueue](https://github.com/kubernetes-sigs/kueue) ⭐3.3k | Apache-2.0 | **L3 准入层**：作业配额与 cohort 公平分享，解决多团队抢 GPU（而不是单请求排队） | K8s 原生 |
@@ -185,5 +185,5 @@
 本索引的原创文字（选型理由、笔记）采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权，转载或引用请注明出处并链回本仓库；第三方项目内容以各自 LICENSE 为准。
 
 <!-- sync:footer -->
-<sub>Last updated: 2026-12-17 · 24 indexed projects</sub>
+<sub>Last updated: 2026-12-18 · 24 indexed projects</sub>
 <!-- sync:end -->
